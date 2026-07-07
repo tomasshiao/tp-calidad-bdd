@@ -1,5 +1,6 @@
 package ar.com.grupoesfera.repartir.services;
 
+import ar.com.grupoesfera.repartir.exceptions.GrupoInvalidoException;
 import ar.com.grupoesfera.repartir.model.Gasto;
 import ar.com.grupoesfera.repartir.model.Grupo;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,9 @@ public class MontosService {
 
         BigDecimal total = grupo.getTotal();
         total = total.add(gasto.getMonto());
+        if (total.compareTo(BigDecimal.ZERO) < 0) {
+            throw new GrupoInvalidoException();
+        }
         grupo.setTotal(total);
     }
 
