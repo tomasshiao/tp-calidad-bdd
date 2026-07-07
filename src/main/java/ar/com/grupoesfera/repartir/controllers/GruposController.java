@@ -94,6 +94,10 @@ public class GruposController {
 
             response = ResponseEntity.ok(grupo);
 
+        } catch (GrupoInvalidoException e) {
+
+            response = ResponseEntity.badRequest().build();
+
         } catch (GrupoNoEncontradoException e) {
 
             response = ResponseEntity.notFound().build();
